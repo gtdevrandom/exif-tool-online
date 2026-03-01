@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Extracteur EXIF - Sans Serveur</title>
+<script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+<style>
+body {
+    font-family: Arial;
+    max-width: 800px;
+    margin: 40px auto;
+}
+pre {
+    background: #f4f4f4;
+    padding: 15px;
+    overflow-x: auto;
+}
+img {
+    max-width: 100%;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>Upload d'image (JPEG recommandé)</h2>
+
+<input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.gif">
+<button onclick="extractEXIF()">Extraire EXIF</button>
+
+<img id="preview" />
+<h3>Données EXIF :</h3>
+<pre id="result"></pre>
+
+<script>
+function extractEXIF() {
+    const fileInput = document.getElementById("imageInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Veuillez sélectionner une image.");
+        return;
+    }
+
+    const img = document.getElementById("preview");
+    img.src = URL.createObjectURL(file);
+
+    img.onload = function () {
+        EXIF.getData(img, function () {
+            const allMetaData = EXIF.getAllTags(this);
+            document.getElementById("result").textContent =
+                JSON.stringify(allMetaData, null, 2);
+        });
+    };
+}
+</script>
+
+</body>
+</html>
